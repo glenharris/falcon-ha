@@ -1,0 +1,71 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "summary": {
+        "title": "Falcon devices",
+        "description": "Found {new_count} new, {added_count} already added, and {removed_count} previously added not seen on this scan (not removed automatically).",
+        "data": {
+          "selection": "Action or device"
+        }
+      },
+      "all_discovered": {
+        "title": "All discovered Falcon devices",
+        "description": "{table}",
+        "data": {
+          "selection": "Device or navigation"
+        }
+      },
+      "manual": {
+        "title": "Add Falcon by IP or hostname",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Add discovered Falcon",
+        "description": "Add {name} at {host}?"
+      },
+      "credentials": {
+        "title": "Falcon authentication",
+        "description": "Enter credentials for {host}.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Falcon",
+        "description": "Credentials for {host} are no longer valid.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Falcon device",
+      "invalid_auth": "Invalid credentials",
+      "invalid_device_info": "Device returned invalid Falcon info",
+      "unsupported_api": "Device uses a Falcon API version this integration does not support; update the integration"
+    },
+    "abort": {
+      "already_configured": "Falcon device is already configured",
+      "already_in_progress": "Configuration flow is already in progress",
+      "cannot_connect": "Could not connect to Falcon device",
+      "invalid_auth": "Invalid credentials",
+      "invalid_device_info": "Device returned invalid Falcon info",
+      "invalid_discovery_info": "Invalid mDNS discovery record",
+      "unsupported_api": "Device uses a Falcon API version this integration does not support; update the integration",
+      "auth_disabled": "Authentication is not enabled in this version",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "issues": {
+    "wrong_device": {
+      "title": "{title}: a different device is answering at {host}",
+      "description": "The Falcon at {host} is not the device this entry was set up for, or could not be identified ({error}). Its entities stay unavailable and Home Assistant keeps retrying. If the device has a new IP address, it is picked up automatically when it is discovered again; otherwise remove and re-add the device."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "falcon-ha"
+version = "0.0.1"
+description = "Home Assistant custom integration for Falcon motorized openers"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+# Home Assistant component tests (tests/test_init.py, test_coordinator.py, test_entities.py,
+# test_config_flow.py, test_diagnostics.py). Pins HA core 2026.2.3, which needs Python 3.13+.
+ha = [
+    "pytest-homeassistant-custom-component==0.13.316; python_version >= '3.13'",
+]
+
+[tool.setuptools]
+# Not a distributable library: installing the project only pulls in dependencies. Tests import
+# `custom_components.falcon` from the repo root (pytest `pythonpath`). Shipping the namespace
+# package (or an editable path hook for it) breaks Home Assistant's custom integration loader.
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Warnings are errors for our code. The ignores below are emitted from inside Home Assistant
+# core / its pinned deps (not from custom_components/falcon) when the HA component tests run.
+filterwarnings = [
+    "error",
+    "ignore:It is recommended to use web.AppKey instances for keys",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
